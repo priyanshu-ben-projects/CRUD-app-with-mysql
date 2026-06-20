@@ -1,6 +1,6 @@
 import express from 'express';
 import path from 'path';
-import { faker } from '@faker-js/faker';
+// import { faker } from '@faker-js/faker';
 import { fileURLToPath } from 'url';
 import mysql from 'mysql2';
 import methodOverride from "method-override";
@@ -14,6 +14,7 @@ const port = process.env.PORT || 3000;
 
 const connection = mysql.createConnection({
     host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME
@@ -25,12 +26,12 @@ const __dirname = path.dirname(__filename);
 const app = express();
 
 
-const user = {
-    id: faker.string.uuid(),
-    name: faker.person.fullName(),
-    email: faker.internet.email(),
-    password: faker.internet.password(),
-};
+// const user = {
+//     id: faker.string.uuid(),
+//     name: faker.person.fullName(),
+//     email: faker.internet.email(),
+//     password: faker.internet.password(),
+// };
 
 
 const q = `
@@ -52,47 +53,36 @@ app.listen(port, () => {
     console.log(`Server running on port ${port}`);
 });
 
-
 app.get("/", (req, res) => {
+    connection.query(show, (err, result) => {
+        if (err) {
+            console.log(err);
+            return res.status(500).send("Database Error");
+        }
 
-    try {
-        connection.query(show, (err, result) => {
-            if (err) {
-                console.log(err);
-                return;
-            };
-            res.render("home.ejs", { result });
-        })
-    } catch (err) {
-        console.log(err);
-    }
-})
+        res.render("home.ejs", { result });
+    });
+});
 
 app.get("/users/add", (req, res) => {
     res.render("form.ejs");
 })
 
 app.post("/users", (req, res) => {
+    const { id, name, email, password } = req.body;
 
-    const values = [
-        req.body.id,
-        req.body.name,
-        req.body.email,
-        req.body.password,
-    ];
-
-    try {
-        connection.query(q, values, (err, result) => {
+    connection.query(
+        q,
+        [id, name, email, password],
+        (err, result) => {
             if (err) {
                 console.log(err);
-                res.redirect("/users/add")
-                return;
-            };
-            res.redirect("/")
-        })
-    } catch (err) {
-        console.log(err);
-    }
+                return res.redirect("/users/add");
+            }
+
+            res.redirect("/");
+        }
+    );
 });
 
 
@@ -110,20 +100,25 @@ app.get("/user/:id/edit", (req, res) => {
 })
 
 app.delete("/user/:id", (req, res) => {
-    const q = "DELETE FROM user WHERE id = ?";
+    const { id } = req.params;
 
-    connection.query(q, [req.params.id], (err, result) => {
-        if (err) {
-            console.log(err);
+    connection.query(
+        "DELETE FROM user WHERE id = ?",
+        [id],
+        (err, result) => {
+            if (err) {
+                console.log(err);
+                return res.status(500).send("Error deleting user");
+            }
+
+            res.redirect("/");
         }
-        res.redirect("/")
-    });
+    );
 });
 
 
 app.patch("/user/edit/:id", (req, res) => {
     const { id } = req.params;
-    const { name, email, password } = req.body;
 
     let q;
     let values;
