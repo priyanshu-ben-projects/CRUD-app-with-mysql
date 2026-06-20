@@ -35,26 +35,27 @@ A full-stack CRUD (Create, Read, Update, Delete) application built using **Node.
 ---
 
 ## Project Structure
-
-```bash
+```
 sql-crud-app/
 │
 ├── public/
 │   └── css/
+│       ├── home.css
+│       ├── form.css
+│       └── edit.css
 │
 ├── views/
-│   ├── index.ejs
 │   ├── edit.ejs
-│   └── new.ejs
+│   ├── form.ejs
+│   └── home.ejs
 │
 ├── schema.sql
-├── app.js
+├── index.js
 ├── package.json
 ├── package-lock.json
 ├── .gitignore
 └── README.md
 ```
-
 ## Installation
 
 ### 1. Clone the repository
