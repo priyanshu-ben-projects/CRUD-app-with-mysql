@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit User</title>
+    <link rel="stylesheet" href="/edit.css">
+</head>
+
+<body>
+
+    <form action="/user/edit/<%=user.id%>?_method=PATCH" method="POST" class="user-form">
+        <div class="form-header">
+            <a href="/" class="btn-home" title="Back to Home">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+                </svg>
+            </a>
+            <h2>Edit User Details</h2>
+        </div>
+
+        <div class="form-group">
+            <label for="user-id">User ID (Cannot be changed)</label>
+            <input type="text" id="user-id" name="id" value="<%= user.id %>" readonly>
+        </div>
+
+        <div class="form-group">
+            <label for="user-name">Full Name</label>
+            <input type="text" id="user-name" name="name" value="<%= user.name %>" required>
+        </div>
+
+        <div class="form-group">
+            <label for="user-email">Email Address</label>
+            <input type="email" id="user-email" name="email" value="<%= user.email %>"
+                placeholder="john.doe@example.com" required>
+        </div>
+
+        <div class="form-group">
+            <label for="user-password">Password (Leave blank to keep unchanged)</label>
+            <input type="password" id="user-password" name="password" minlength="8">
+        </div>
+
+        <button type="submit" class="btn-submit">Update User</button>
+    </form>
+
+</body>
+
+</html>

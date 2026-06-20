@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="home.css">
+    <title>Admin Panel</title>
+</head>
+
+<body>
+    <header class="main-header">
+        <div class="nav-container">
+            <a href="/" class="brand-logo">
+                <box-icon name='user-account' type='solid' color='#ffffff'></box-icon>
+                <span>User<span>CRUD</span></span>
+            </a>
+            <div class="nav-actions">
+                <a href="/users/add" style="text-decoration: none;">
+                    <button class="create-btn">
+                        <box-icon name='plus'></box-icon>
+                        Create User
+                    </button>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="grid-container">
+        <% result.forEach((v)=> { %>
+            <div class="user">
+
+                <strong class="user-id">
+                    User ID: <%= v.id %>
+                </strong>
+                <h2 class="user-name">
+                    <%=v.name%>
+                </h2>
+
+                <p class="user-email">
+                    Email: <%=v.email %>
+                </p>
+
+                <strong class="user-pass">
+                    Password: <%=v.password%>
+                </strong>
+
+                <div class="btns">
+                    <form action="/user/<%=v.id%>?_method=DELETE" method="post">
+                        <button type="submit" class="delete-btn"><box-icon color="white" name='trash'
+                                type='solid'></box-icon></button>
+                    </form>
+                    <a href="/user/<%= v.id %>/edit" class="edit-btn">
+                        <box-icon color="white" name='edit' type='solid'></box-icon>
+                    </a>
+                </div>
+
+            </div>
+            <% }) %>
+
+
+                </div>
+
+                <button onclick="goToTop()" class="goToTop"><box-icon name='to-top' type='solid'
+                        color='#0a2947'></box-icon></button>
+
+
+                <script src="https://unpkg.com/boxicons@2.1.4/dist/boxicons.js"></script>
+                <script>
+                    function goToTop() {
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    }
+                </script>
+</body>
+
+</html>

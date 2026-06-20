@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Open+Sans:wght@300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+:root {
+    --base: #F3E4C9;
+    --accent: #0A2947;
+    --background-base: #fff;
+    --text-primary: #fff;
+    --text-secondary: #8B5E3C;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Google Sans, 'Sans serif';
+}
+
+body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 100dvh;
+    background: var(--base);
+}
+
+header {
+    height: 65px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(10, 41, 71, 0.15);
+}
+
+
+.nav-container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.brand-logo span span {
+    color: var(--base);
+}
+
+
+.create-btn {
+    border-radius: 8px;
+    font-weight: 600;
+    background: var(--text-secondary);
+    color: var(--base);
+    padding: 6px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: .3s ease;
+}
+
+.create-btn:hover {
+    color: var(--accent);
+    background: var(--background-base);
+}
+
+.create-btn box-icon {
+    fill: var(--base);
+}
+
+.create-btn:hover box-icon {
+    fill: var(--accent);
+}
+
+
+
+.create-btn {
+    border-radius: 10px;
+    font-weight: 600;
+    background: var(--text-secondary);
+    color: var(--base);
+    padding: 9px;
+    border: none;
+    transition: .3s ease;
+}
+
+.create-btn:hover {
+    color: var(--accent);
+    background: var(--background-base);
+}
+
+
+.grid-container {
+    margin-top: 70px;
+    width: 100%;
+    height: auto;
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    grid-auto-rows: max-content;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+.user {
+    background: var(--background-base);
+    border-radius: 8px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+    gap: 5px;
+    transition: .3s ease;
+    border: 2px solid transparent;
+}
+
+.user:hover,
+.goToTop:hover {
+    transform: scale(0.99);
+    border: 2px solid var(--accent);
+}
+
+.user-id {
+    width: 100%;
+    margin: 2px;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: .875rem;
+    background: var(--accent);
+    color: var(--text-primary);
+}
+
+.user-name {
+    padding: 5px 8px;
+    color: var(--accent);
+    background: var(--base);
+    border-radius: 7px;
+    margin: 4px 0px;
+}
+
+.user-email {
+    padding: 2px 7px;
+    font-size: .720rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+}
+
+.user-pass {
+    padding: 2px 7px;
+    font-size: .720rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.delete-btn,
+.edit-btn {
+    display: grid;
+    place-content: center;
+    padding: 6px;
+    border: none;
+    border-radius: 50%;
+    transition: .3s ease;
+    background: var(--text-secondary);
+}
+
+
+
+.delete-btn:hover,
+.edit-btn:hover {
+    transform: scale(1.01);
+    background: var(--accent);
+}
+
+.btns {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+}
+
+
+.goToTop {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    border: none;
+    padding: 10px 12px;
+    width: 50px;
+    background: var(--background-base);
+    border: 2px solid transparent;
+    border-radius: 50%;
+    font-weight: 600;
+    transition: .5s ease;
+}
+
+
+@media screen and (min-width:550px) {
+
+
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .create-btn {
+        padding: 10px;
+    }
+
+}
+
+
+@media screen and (min-width:720px) {
+    .grid-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
