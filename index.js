@@ -7,6 +7,11 @@ import methodOverride from "method-override";
 import dotenv from "dotenv";
 dotenv.config();
 
+
+const port = process.env.PORT || 3000;
+
+
+
 const connection = mysql.createConnection({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
@@ -18,7 +23,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
-const port = 3000;
+
 
 const user = {
     id: faker.string.uuid(),
@@ -44,8 +49,9 @@ app.use(express.json());
 
 
 app.listen(port, () => {
-    console.log("Server Running!");
-})
+    console.log(`Server running on port ${port}`);
+});
+
 
 app.get("/", (req, res) => {
 
