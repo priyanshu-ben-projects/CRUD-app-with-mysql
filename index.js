@@ -123,7 +123,7 @@ app.patch("/user/edit/:id", (req, res) => {
     let q;
     let values;
 
-    if (password && password.trim() !== "") {
+    if (req.body.password && req.body.password.trim() !== "") {
         q = `UPDATE user    
                    SET name = ?, email = ?, password = ? 
                    WHERE id = ?`;
